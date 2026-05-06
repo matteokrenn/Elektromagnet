@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Erfindung des Elektromagneten</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f2e8d5;
+    --parchment2: #e8d9bc;
+    --parchment3: #d9c89e;
+    --ink: #1a0f00;
+    --ink2: #2e1c00;
+    --sepia: #5c3d1a;
+    --sepia2: #7a5230;
+    --gold: #8b6914;
+    --gold2: #a07820;
+    --rust: #8b3a1a;
+    --muted: #6b4e2a;
+    --border-ink: rgba(26,15,0,0.25);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment3);
+    color: var(--ink);
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: var(--ink2);
+    border-bottom: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 58px;
+  }
+  .nav-logo {
+    font-family: 'UnifrakturMaguntia', cursive;
+    color: var(--gold2);
+    font-size: 22px;
+  }
+  .nav-links { display:flex; gap:36px; }
+  .nav-links a {
+    font-family: 'IM Fell English SC', serif;
+    color: var(--parchment2);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+    opacity: 0.85;
+  }
+  .nav-links a:hover { color: var(--gold2); opacity: 1; }
+  .nav-authors {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 12px;
+    color: var(--parchment3);
+    letter-spacing: 1px;
+    opacity: 0.7;
+    font-style: italic;
+  }
+
+  section { position: relative; z-index: 1; }
+
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 40px 80px;
+    background: var(--parchment);
+    border-bottom: 4px double var(--sepia);
+    position: relative;
+  }
+  #hero::before, #hero::after {
+    content: '✦';
+    position: absolute;
+    font-size: 40px; color: var(--gold); opacity: 0.35;
+  }
+  #hero::before { top: 80px; left: 48px; }
+  #hero::after  { bottom: 40px; right: 48px; }
+
+  .hero-ornament {
+    font-size: 28px; color: var(--gold);
+    letter-spacing: 12px; margin-bottom: 20px;
+    opacity: 0; animation: fadeIn 1s 0.2s forwards;
+  }
+  .hero-date {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 13px; color: var(--sepia2);
+    letter-spacing: 4px; margin-bottom: 16px;
+    opacity: 0; animation: fadeIn 1s 0.4s forwards;
+  }
+  h1 {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(40px, 8vw, 88px);
+    color: var(--ink); line-height: 1.05; margin-bottom: 8px;
+    opacity: 0; animation: fadeIn 1s 0.5s forwards;
+  }
+  .hero-subtitle {
+    font-family: 'IM Fell English SC', serif;
+    font-size: clamp(14px, 2.5vw, 22px);
+    color: var(--sepia); letter-spacing: 2px; margin-bottom: 32px;
+    opacity: 0; animation: fadeIn 1s 0.7s forwards;
+  }
+  .hero-illustration {
+    margin: 28px auto;
+    opacity: 0; animation: fadeIn 1.2s 0.6s forwards;
+  }
+  .hero-desc {
+    max-width: 560px; font-style: italic;
+    color: var(--sepia); font-size: 16px;
+    border-top: 1px solid var(--border-ink);
+    border-bottom: 1px solid var(--border-ink);
+    padding: 16px 0; margin-top: 24px;
+    opacity: 0; animation: fadeIn 1s 0.9s forwards;
+  }
+
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-roman {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 11px; color: var(--sepia2);
+    letter-spacing: 5px; display: block; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(30px, 5vw, 52px);
+    color: var(--ink); line-height: 1.1;
+  }
+  .section-rule {
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 14px auto 0;
+  }
+
+  #fakten { padding: 90px 48px; background: var(--parchment); border-bottom: 3px double var(--sepia); }
+  .fakten-inner { max-width: 1100px; margin: 0 auto; }
+  .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+  .fact-card {
+    background: var(--parchment2);
+    border: 1px solid var(--border-ink); border-radius: 2px;
+    padding: 28px 26px; position: relative;
+    box-shadow: 3px 3px 0 rgba(26,15,0,0.08), inset 0 0 40px rgba(139,105,20,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .fact-card:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 rgba(26,15,0,0.12); }
+  .fact-card::before { content: '❧'; position: absolute; top: 10px; right: 14px; font-size: 16px; color: var(--gold); opacity: 0.5; }
+  .fact-num { font-family: 'IM Fell English SC', serif; font-size: 10px; color: var(--sepia2); letter-spacing: 3px; display: block; margin-bottom: 8px; }
+  .fact-title { font-family: 'IM Fell English SC', serif; font-size: 17px; color: var(--rust); margin-bottom: 10px; }
+  .fact-text { font-size: 14px; color: var(--ink2); line-height: 1.75; }
+
+  #zeitleiste { padding: 90px 48px; background: var(--parchment2); border-bottom: 3px double var(--sepia); }
+  .timeline-inner { max-width: 780px; margin: 0 auto; position: relative; }
+  .timeline-line { position: absolute; left: 108px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--sepia), transparent); opacity: 0.5; }
+  .tl-item { display: flex; gap: 28px; margin-bottom: 44px; align-items: flex-start; }
+  .tl-year { font-family: 'IM Fell English SC', serif; font-size: 14px; color: var(--sepia); width: 90px; flex-shrink: 0; text-align: right; padding-top: 3px; letter-spacing: 1px; }
+  .tl-dot { width: 14px; height: 14px; background: var(--gold); border: 2px solid var(--sepia); border-radius: 50%; flex-shrink: 0; margin-top: 4px; position: relative; z-index: 2; }
+  .tl-content { flex: 1; }
+  .tl-name { font-family: 'IM Fell English SC', serif; font-size: 17px; color: var(--rust); margin-bottom: 4px; }
+  .tl-desc { font-size: 14px; color: var(--sepia); font-style: italic; line-height: 1.7; }
+
+  #animation { padding: 90px 48px; background: var(--parchment); border-bottom: 3px double var(--sepia); text-align: center; }
+  .animation-inner { max-width: 860px; margin: 0 auto; }
+  .demo-frame {
+    border: 2px solid var(--sepia); border-radius: 2px; padding: 36px 32px;
+    background: var(--parchment2);
+    box-shadow: 4px 4px 0 rgba(26,15,0,0.1), inset 0 0 60px rgba(139,105,20,0.05);
+    margin-top: 36px; position: relative;
+  }
+  .demo-frame::before {
+    content: '— Wissenschaftliche Darstellung —';
+    position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    background: var(--parchment2); padding: 0 12px;
+    font-family: 'IM Fell English SC', serif; font-size: 11px;
+    color: var(--sepia2); letter-spacing: 2px; white-space: nowrap;
+  }
+  .demo-caption { font-style: italic; font-size: 13px; color: var(--sepia2); margin-top: 18px; }
+
+  @keyframes currentFlow { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+  @keyframes fieldPulse { 0%,100% { opacity: 0.2; } 50% { opacity: 0.55; } }
+  @keyframes ironAttract { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-10px); } }
+  .c-flow { stroke-dasharray: 8 5; animation: currentFlow 1.2s linear infinite; }
+  .f-pulse  { animation: fieldPulse 2.2s ease-in-out infinite; }
+  .f-pulse2 { animation: fieldPulse 2.2s ease-in-out 0.4s infinite; }
+  .iron-attract { animation: ironAttract 2.2s ease-in-out infinite; }
+
+  #quiz { padding: 90px 48px; background: var(--parchment2); }
+  .quiz-inner { max-width: 700px; margin: 0 auto; }
+  .quiz-progress { display: flex; gap: 6px; margin-bottom: 32px; justify-content: center; }
+  .progress-dot { width: 28px; height: 3px; background: rgba(26,15,0,0.15); border-radius: 2px; transition: background 0.3s; }
+  .progress-dot.done   { background: var(--gold); }
+  .progress-dot.active { background: var(--sepia2); }
+
+  .quiz-card {
+    background: var(--parchment); border: 1px solid var(--border-ink); border-radius: 2px;
+    padding: 36px 32px; box-shadow: 4px 4px 0 rgba(26,15,0,0.08); position: relative;
+  }
+  .quiz-card::before { content: '❧'; position: absolute; top: 14px; right: 18px; font-size: 18px; color: var(--gold); opacity: 0.4; }
+  .quiz-qnum { font-family: 'IM Fell English SC', serif; font-size: 11px; color: var(--sepia2); letter-spacing: 3px; margin-bottom: 12px; }
+  .quiz-question { font-family: 'IM Fell English SC', serif; font-size: 20px; color: var(--ink); margin-bottom: 26px; line-height: 1.4; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    background: var(--parchment2); border: 1px solid rgba(26,15,0,0.18); border-radius: 2px;
+    padding: 12px 18px; font-family: 'IM Fell English', serif; font-size: 15px;
+    color: var(--ink2); cursor: pointer; text-align: left; transition: border-color 0.2s, background 0.2s;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: var(--sepia); background: var(--parchment3); }
+  .quiz-option.correct { border-color: #3a6b1a; background: rgba(58,107,26,0.1); color: #2a4f10; }
+  .quiz-option.wrong   { border-color: var(--rust); background: rgba(139,58,26,0.1); color: var(--rust); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback { margin-top: 14px; min-height: 22px; font-size: 14px; font-style: italic; color: var(--sepia); }
+  .quiz-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+  .quiz-score-mini { font-family: 'IM Fell English SC', serif; font-size: 13px; color: var(--sepia2); letter-spacing: 1px; }
+  .btn-next {
+    background: var(--ink2); color: var(--parchment); border: none;
+    padding: 10px 26px; font-family: 'IM Fell English SC', serif;
+    font-size: 14px; letter-spacing: 1.5px; cursor: pointer; transition: background 0.2s; display: none;
+  }
+  .btn-next:hover { background: var(--sepia); }
+  .btn-next.visible { display: block; }
+  .quiz-result { text-align: center; display: none; }
+  .quiz-result.show { display: block; }
+  .quiz-result h3 { font-family: 'UnifrakturMaguntia', cursive; font-size: 42px; color: var(--ink); margin-bottom: 12px; }
+  .quiz-result p { color: var(--sepia); font-style: italic; margin-bottom: 24px; }
+  .btn-restart {
+    background: transparent; border: 1px solid var(--sepia); color: var(--sepia);
+    padding: 10px 28px; font-family: 'IM Fell English SC', serif;
+    font-size: 14px; letter-spacing: 1.5px; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-restart:hover { background: rgba(26,15,0,0.07); }
+
+  footer {
+    background: var(--ink2); border-top: 3px solid var(--gold);
+    text-align: center; padding: 40px; position: relative; z-index: 1;
+  }
+  .footer-title { font-family: 'UnifrakturMaguntia', cursive; color: var(--gold2); font-size: 26px; margin-bottom: 8px; }
+  footer p { font-size: 13px; color: var(--parchment3); font-style: italic; opacity: 0.75; }
+
+  @keyframes fadeIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform: translateY(0); }
+
+  @media(max-width: 640px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 14px; }
+    #fakten, #zeitleiste, #animation, #quiz { padding: 60px 20px; }
+    .timeline-line { left: 74px; }
+    .tl-year { width: 56px; font-size: 11px; }
+  }
+
+  /* ── NEUE ANIMATIONEN ── */
+
+  /* Goldener Schimmer auf h1 */
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  h1 {
+    background: linear-gradient(90deg, var(--ink) 30%, #c8960a 50%, var(--ink) 70%);
+    background-size: 400px 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeIn 1s 0.5s forwards, shimmer 3s 1.5s ease-in-out infinite;
+  }
+
+  /* Pulsierender Goldrand auf hero-desc */
+  @keyframes borderPulse {
+    0%,100% { border-color: rgba(26,15,0,0.2); }
+    50%      { border-color: rgba(139,105,20,0.7); box-shadow: 0 0 12px rgba(139,105,20,0.2); }
+  }
+  .hero-desc { animation: fadeIn 1s 0.9s forwards, borderPulse 3s 2s ease-in-out infinite; }
+
+  /* Nav-Links underline sweep */
+  .nav-links a { position: relative; }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--gold2);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Fact cards — gold glow on hover */
+  .fact-card {
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s, border-color 0.35s;
+  }
+  .fact-card:hover {
+    transform: translateY(-6px) rotate(0.4deg);
+    box-shadow: 0 12px 32px rgba(139,105,20,0.18), 3px 3px 0 rgba(26,15,0,0.1);
+    border-color: rgba(139,105,20,0.5);
+  }
+  .fact-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(139,105,20,0.07) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .fact-card:hover::after { opacity: 1; }
+
+  /* Timeline dot pulse */
+  @keyframes dotPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(139,105,20,0.5); }
+    50%      { box-shadow: 0 0 0 7px rgba(139,105,20,0); }
+  }
+  .tl-dot { animation: dotPulse 2s ease-in-out infinite; }
+  .tl-item:nth-child(2) .tl-dot { animation-delay: 0.3s; }
+  .tl-item:nth-child(3) .tl-dot { animation-delay: 0.6s; }
+  .tl-item:nth-child(4) .tl-dot { animation-delay: 0.9s; }
+  .tl-item:nth-child(5) .tl-dot { animation-delay: 1.2s; }
+  .tl-item:nth-child(6) .tl-dot { animation-delay: 1.5s; }
+
+  /* Timeline item hover */
+  .tl-item { transition: transform 0.25s ease; cursor: default; }
+  .tl-item:hover { transform: translateX(6px); }
+  .tl-item:hover .tl-name { color: var(--gold2); transition: color 0.25s; }
+
+  /* Quiz option shake on wrong */
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+  }
+  .quiz-option.wrong { animation: shake 0.4s ease; }
+
+  /* Quiz option pop on correct */
+  @keyframes popIn {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  .quiz-option.correct { animation: popIn 0.35s ease; }
+
+  /* Section rule grow animation */
+  @keyframes ruleGrow {
+    from { width: 0; opacity: 0; }
+    to   { width: 120px; opacity: 1; }
+  }
+  .section-rule.visible-rule { animation: ruleGrow 0.8s ease forwards; }
+
+  /* Hero ornament spin gently */
+  @keyframes ornamentFloat {
+    0%,100% { letter-spacing: 12px; opacity: 0.9; }
+    50%      { letter-spacing: 16px; opacity: 1; }
+  }
+  .hero-ornament { animation: fadeIn 1s 0.2s forwards, ornamentFloat 4s 1.2s ease-in-out infinite; }
+
+  /* Scroll progress bar */
+  #scroll-bar {
+    position: fixed; top: 58px; left: 0; height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+    z-index: 200; transition: width 0.1s;
+  }
+
+  /* Galerie image cards hover */
+  .gal-card {
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+  }
+  .gal-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 14px 36px rgba(139,105,20,0.2), 4px 4px 0 rgba(26,15,0,0.1) !important;
+  }
+
+  /* btn-next bounce */
+  @keyframes btnBounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+  }
+  .btn-next.visible { animation: btnBounce 1.2s ease-in-out infinite; }
+
+  /* Footer glow */
+  @keyframes footerGlow {
+    0%,100% { box-shadow: none; }
+    50%      { box-shadow: 0 -4px 20px rgba(139,105,20,0.15); }
+  }
+  footer { animation: footerGlow 4s ease-in-out infinite; }
+
+</style>
+</head>
+<body>
+<div id="scroll-bar"></div>
+
+<nav>
+  <div class="nav-logo">The Electromagnet</div>
+  <div class="nav-links">
+    <a href="#fakten">Facts</a>
+    <a href="#zeitleiste">History</a>
+    <a href="#animation">How it works</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+  <div class="nav-authors">Matteo · Nicolas · Linus</div>
+</nav>
+
+<section id="hero">
+
+  <!-- Floating particles canvas -->
+  <canvas id="particles" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.5;"></canvas>
+  <div class="hero-ornament">❦ ✦ ❦</div>
+  <div class="hero-date">Anno Domini · 1820 – Today</div>
+
+  <div class="hero-illustration">
+    <svg width="210" height="195" viewBox="0 0 210 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Horseshoe magnet -->
+      <path d="M35 155 L35 65 Q35 15 105 15 Q175 15 175 65 L175 155" stroke="#1a0f00" stroke-width="26" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <path d="M35 155 L35 65 Q35 15 105 15 Q175 15 175 65 L175 155" stroke="#5c3d1a" stroke-width="20" stroke-linecap="round" fill="none"/>
+      <!-- Coil windings left -->
+      <g stroke="#8b6914" stroke-width="2" opacity="0.65">
+        <line x1="23" y1="85"  x2="47" y2="85"/>
+        <line x1="23" y1="97"  x2="47" y2="97"/>
+        <line x1="23" y1="109" x2="47" y2="109"/>
+        <line x1="23" y1="121" x2="47" y2="121"/>
+        <line x1="23" y1="133" x2="47" y2="133"/>
+      </g>
+      <!-- Coil windings right -->
+      <g stroke="#8b6914" stroke-width="2" opacity="0.65">
+        <line x1="163" y1="85"  x2="187" y2="85"/>
+        <line x1="163" y1="97"  x2="187" y2="97"/>
+        <line x1="163" y1="109" x2="187" y2="109"/>
+        <line x1="163" y1="121" x2="187" y2="121"/>
+        <line x1="163" y1="133" x2="187" y2="133"/>
+      </g>
+      <!-- N S poles -->
+      <rect x="20" y="150" width="30" height="30" rx="2" fill="#8b3a1a"/>
+      <rect x="160" y="150" width="30" height="30" rx="2" fill="#1a3a5c"/>
+      <text x="35"  y="171" font-family="'IM Fell English SC',serif" font-size="15" fill="#f2e8d5" text-anchor="middle">N</text>
+      <text x="175" y="171" font-family="'IM Fell English SC',serif" font-size="15" fill="#f2e8d5" text-anchor="middle">S</text>
+      <!-- Field lines -->
+      <path class="f-pulse"  d="M50 165 Q105 225 160 165" stroke="#8b6914" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+      <path class="f-pulse2" d="M50 160 Q105 240 160 160" stroke="#8b6914" stroke-width="0.7" stroke-dasharray="3 5" fill="none" opacity="0.45"/>
+    </svg>
+  </div>
+
+  <h1>The Electromagnet</h1>
+  <p class="hero-subtitle">An invention that changed the world</p>
+  <p class="hero-desc">
+    "When electric current flows through a wire, a magnetic field is created —<br>
+    a force, invisible and yet incredibly powerful."
+  </p>
+</section>
+
+
+<!-- BILDER GALERIE -->
+<section id="galerie" style="padding:70px 48px;background:var(--parchment2);border-bottom:3px double var(--sepia);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-roman">§ I · Bildliche Zeugnisse</span>
+      <h2 class="section-title">Der Elektromagnet in Bildern</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;">
+
+      <!-- Karte 1: Aufbau -->
+      <div class="reveal gal-card" style="background:var(--parchment);border:1px solid var(--border-ink);border-radius:2px;overflow:hidden;box-shadow:3px 3px 0 rgba(26,15,0,0.08);">
+        <div style="height:210px;background:#e8d9bc;display:flex;align-items:center;justify-content:center;">
+          <svg width="200" height="170" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Iron core -->
+            <rect x="40" y="55" width="120" height="60" rx="4" fill="#c8b48a" stroke="#5c3d1a" stroke-width="1.5"/>
+            <text x="100" y="89" font-family="Georgia,serif" font-size="11" fill="#2e1c00" text-anchor="middle" font-style="italic">Eisenkern</text>
+            <!-- Coil windings -->
+            <g stroke="#8b6914" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+              <line x1="40" y1="65" x2="160" y2="65"/>
+              <line x1="40" y1="74" x2="160" y2="74"/>
+              <line x1="40" y1="83" x2="160" y2="83"/>
+              <line x1="40" y1="92" x2="160" y2="92"/>
+              <line x1="40" y1="101" x2="160" y2="101"/>
+              <line x1="40" y1="110" x2="160" y2="110"/>
+            </g>
+            <!-- Outer shell -->
+            <rect x="30" y="48" width="140" height="74" rx="6" fill="none" stroke="#2e1c00" stroke-width="2"/>
+            <!-- N S labels -->
+            <rect x="30" y="48" width="24" height="74" rx="4" fill="#8b3a1a" opacity="0.85"/>
+            <rect x="146" y="48" width="24" height="74" rx="4" fill="#1a3a5c" opacity="0.85"/>
+            <text x="42" y="90" font-family="Georgia,serif" font-size="14" fill="#f2e8d5" text-anchor="middle" font-weight="bold">N</text>
+            <text x="158" y="90" font-family="Georgia,serif" font-size="14" fill="#f2e8d5" text-anchor="middle" font-weight="bold">S</text>
+            <!-- Wire leads -->
+            <line x1="70" y1="48" x2="70" y2="28" stroke="#8b6914" stroke-width="2"/>
+            <line x1="130" y1="122" x2="130" y2="142" stroke="#8b6914" stroke-width="2"/>
+            <text x="100" y="22" font-family="Georgia,serif" font-size="10" fill="#5c3d1a" text-anchor="middle" font-style="italic">Kupferdraht</text>
+            <text x="100" y="158" font-family="Georgia,serif" font-size="10" fill="#5c3d1a" text-anchor="middle" font-style="italic">Stromzufuhr</text>
+          </svg>
+        </div>
+        <div style="padding:15px 16px;border-top:1px solid var(--border-ink);">
+          <div style="font-family:'IM Fell English SC',serif;font-size:14px;color:var(--rust);margin-bottom:5px;">Kupferspule &amp; Eisenkern</div>
+          <p style="font-size:13px;color:var(--sepia);font-style:italic;line-height:1.6;">Der klassische Aufbau: isolierter Kupferdraht, um einen Eisenkern gewickelt.</p>
+        </div>
+      </div>
+
+      <!-- Karte 2: Magnetfeldlinien -->
+      <div class="reveal gal-card" style="background:var(--parchment);border:1px solid var(--border-ink);border-radius:2px;overflow:hidden;box-shadow:3px 3px 0 rgba(26,15,0,0.08);">
+        <div style="height:210px;background:#e8d9bc;display:flex;align-items:center;justify-content:center;">
+          <svg width="200" height="170" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bar magnet -->
+            <rect x="70" y="72" width="60" height="28" rx="3" fill="#c8b48a" stroke="#2e1c00" stroke-width="1.5"/>
+            <rect x="70" y="72" width="30" height="28" rx="3" fill="#8b3a1a" opacity="0.8"/>
+            <rect x="100" y="72" width="30" height="28" rx="3" fill="#1a3a5c" opacity="0.8"/>
+            <text x="85" y="91" font-family="Georgia,serif" font-size="13" fill="#f2e8d5" text-anchor="middle" font-weight="bold">N</text>
+            <text x="115" y="91" font-family="Georgia,serif" font-size="13" fill="#f2e8d5" text-anchor="middle" font-weight="bold">S</text>
+            <!-- Field lines arching over top -->
+            <path d="M85 72 Q85 30 100 22 Q115 14 115 72" stroke="#5c3d1a" stroke-width="1.2" fill="none" stroke-dasharray="3 3" opacity="0.7"/>
+            <path d="M80 72 Q65 20 100 10 Q135 0 120 72" stroke="#5c3d1a" stroke-width="0.9" fill="none" stroke-dasharray="3 4" opacity="0.45"/>
+            <path d="M76 72 Q45 18 100 5 Q155 -8 124 72" stroke="#5c3d1a" stroke-width="0.6" fill="none" stroke-dasharray="2 5" opacity="0.25"/>
+            <!-- Field lines arching under bottom -->
+            <path d="M85 100 Q85 142 100 150 Q115 158 115 100" stroke="#5c3d1a" stroke-width="1.2" fill="none" stroke-dasharray="3 3" opacity="0.7"/>
+            <path d="M80 100 Q65 152 100 162 Q135 172 120 100" stroke="#5c3d1a" stroke-width="0.9" fill="none" stroke-dasharray="3 4" opacity="0.45"/>
+            <!-- Arrow on top field line -->
+            <polygon points="100,22 96,30 104,30" fill="#5c3d1a" opacity="0.7"/>
+          </svg>
+        </div>
+        <div style="padding:15px 16px;border-top:1px solid var(--border-ink);">
+          <div style="font-family:'IM Fell English SC',serif;font-size:14px;color:var(--rust);margin-bottom:5px;">Die Magnetfeldlinien</div>
+          <p style="font-size:13px;color:var(--sepia);font-style:italic;line-height:1.6;">Unsichtbare Kräftelinien verlaufen vom Nord- zum Südpol um den Magneten.</p>
+        </div>
+      </div>
+
+      <!-- Karte 3: Oersted Versuch -->
+      <div class="reveal gal-card" style="background:var(--parchment);border:1px solid var(--border-ink);border-radius:2px;overflow:hidden;box-shadow:3px 3px 0 rgba(26,15,0,0.08);">
+        <div style="height:210px;background:#e8d9bc;display:flex;align-items:center;justify-content:center;">
+          <svg width="200" height="170" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Table surface -->
+            <rect x="20" y="115" width="160" height="8" rx="2" fill="#a07820" opacity="0.4"/>
+            <!-- Compass body -->
+            <circle cx="100" cy="90" r="38" fill="#d9c89e" stroke="#2e1c00" stroke-width="2"/>
+            <circle cx="100" cy="90" r="34" fill="none" stroke="#5c3d1a" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.5"/>
+            <!-- Compass degrees marks -->
+            <text x="100" y="62" font-family="Georgia,serif" font-size="9" fill="#5c3d1a" text-anchor="middle">N</text>
+            <text x="100" y="124" font-family="Georgia,serif" font-size="9" fill="#5c3d1a" text-anchor="middle">S</text>
+            <text x="68" y="94" font-family="Georgia,serif" font-size="9" fill="#5c3d1a" text-anchor="middle">W</text>
+            <text x="132" y="94" font-family="Georgia,serif" font-size="9" fill="#5c3d1a" text-anchor="middle">O</text>
+            <!-- Needle deflected (showing electromagnetic effect) -->
+            <line x1="100" y1="90" x2="118" y2="62" stroke="#8b3a1a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="90" x2="82" y2="118" stroke="#c8b48a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="100" cy="90" r="4" fill="#2e1c00"/>
+            <!-- Wire above compass -->
+            <line x1="20" y1="50" x2="180" y2="50" stroke="#8b6914" stroke-width="3" stroke-linecap="round"/>
+            <text x="100" y="44" font-family="Georgia,serif" font-size="9" fill="#5c3d1a" text-anchor="middle" font-style="italic">stromführender Draht</text>
+            <!-- Arrow showing deflection -->
+            <path d="M148 78 Q158 70 155 60" stroke="#2e1c00" stroke-width="1" fill="none" marker-end="none"/>
+            <text x="100" y="155" font-family="Georgia,serif" font-size="10" fill="#5c3d1a" text-anchor="middle" font-style="italic">Ørsteds Versuch, 1820</text>
+          </svg>
+        </div>
+        <div style="padding:15px 16px;border-top:1px solid var(--border-ink);">
+          <div style="font-family:'IM Fell English SC',serif;font-size:14px;color:var(--rust);margin-bottom:5px;">Ørsteds Entdeckung (1820)</div>
+          <p style="font-size:13px;color:var(--sepia);font-style:italic;line-height:1.6;">Strom im Draht lenkt die Kompassnadel ab — die Geburtsstunde des Elektromagnetismus.</p>
+        </div>
+      </div>
+
+      <!-- Karte 4: Anwendung Kran -->
+      <div class="reveal gal-card" style="background:var(--parchment);border:1px solid var(--border-ink);border-radius:2px;overflow:hidden;box-shadow:3px 3px 0 rgba(26,15,0,0.08);">
+        <div style="height:210px;background:#e8d9bc;display:flex;align-items:center;justify-content:center;">
+          <svg width="200" height="170" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Crane arm -->
+            <rect x="88" y="15" width="10" height="70" rx="2" fill="#5c3d1a" opacity="0.7"/>
+            <rect x="60" y="15" width="80" height="10" rx="2" fill="#5c3d1a" opacity="0.7"/>
+            <!-- Wire hanging -->
+            <line x1="93" y1="85" x2="93" y2="100" stroke="#2e1c00" stroke-width="1.5"/>
+            <!-- Electromagnet disc -->
+            <ellipse cx="93" cy="108" rx="30" ry="10" fill="#8b6914" stroke="#2e1c00" stroke-width="1.5"/>
+            <ellipse cx="93" cy="106" rx="28" ry="8" fill="#a07820" opacity="0.6"/>
+            <!-- Coil lines on magnet -->
+            <g stroke="#2e1c00" stroke-width="0.8" opacity="0.5">
+              <line x1="70" y1="108" x2="116" y2="108"/>
+              <line x1="68" y1="111" x2="118" y2="111"/>
+            </g>
+            <!-- Metal scrap being lifted -->
+            <rect x="72" y="118" width="18" height="12" rx="2" fill="#7a5230" stroke="#2e1c00" stroke-width="1" transform="rotate(-8 81 124)"/>
+            <rect x="88" y="120" width="22" height="10" rx="2" fill="#5c3d1a" stroke="#2e1c00" stroke-width="1" transform="rotate(5 99 125)"/>
+            <rect x="80" y="128" width="16" height="8" rx="1" fill="#7a5230" stroke="#2e1c00" stroke-width="1"/>
+            <!-- Field lines from magnet -->
+            <path d="M70 108 Q50 130 75 140" stroke="#8b6914" stroke-width="0.7" fill="none" stroke-dasharray="2 3" opacity="0.5"/>
+            <path d="M116 108 Q136 130 115 140" stroke="#8b6914" stroke-width="0.7" fill="none" stroke-dasharray="2 3" opacity="0.5"/>
+            <text x="100" y="158" font-family="Georgia,serif" font-size="10" fill="#5c3d1a" text-anchor="middle" font-style="italic">Magnetkran — Anwendung</text>
+          </svg>
+        </div>
+        <div style="padding:15px 16px;border-top:1px solid var(--border-ink);">
+          <div style="font-family:'IM Fell English SC',serif;font-size:14px;color:var(--rust);margin-bottom:5px;">Der Magnetkran</div>
+          <p style="font-size:13px;color:var(--sepia);font-style:italic;line-height:1.6;">Elektromagnete heben tonnenschwere Eisenmassen — unverzichtbar in der Industrie.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="fakten">
+  <div class="fakten-inner">
+    <div class="section-header reveal">
+      <span class="section-roman">§ I · Grundlegendes Wissen</span>
+      <h2 class="section-title">Wissenswerte Fakten</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-card reveal">
+        <span class="fact-num">§ 1</span>
+        <div class="fact-title">Der Aufbau</div>
+        <p class="fact-text">Ein Elektromagnet besteht aus einem Eisenkern, um den eine isolierte Kupferspule gewickelt ist. Fließt Strom durch die Spule, entsteht ein Magnetfeld um den Kern.</p>
+      </div>
+      <div class="fact-card reveal">
+        <span class="fact-num">§ 2</span>
+        <div class="fact-title">Strom erzeugt Magnetismus</div>
+        <p class="fact-text">Jeder elektrische Strom erzeugt ein Magnetfeld. Je mehr Windungen die Spule besitzt und je stärker der Strom, desto mächtiger wird der Magnet.</p>
+      </div>
+      <div class="fact-card reveal">
+        <span class="fact-num">§ 3</span>
+        <div class="fact-title">Ein- und Ausschaltbar</div>
+        <p class="fact-text">Im Gegensatz zu Dauermagneten kann ein Elektromagnet durch Unterbrechen des Stromes jederzeit ein- und ausgeschaltet werden — ein entscheidender Vorteil.</p>
+      </div>
+      <div class="fact-card reveal">
+        <span class="fact-num">§ 4</span>
+        <div class="fact-title">Anwendungen</div>
+        <p class="fact-text">Elektromagnete finden sich in Elektromotoren, Lautsprechern, Magnetkranen, Telegraphen, Türklingeln, MRT-Geräten und Magnetschwebebahnen.</p>
+      </div>
+      <div class="fact-card reveal">
+        <span class="fact-num">§ 5</span>
+        <div class="fact-title">Der Eisenkern verstärkt</div>
+        <p class="fact-text">Der Eisenkern wird durch das Magnetfeld selbst magnetisiert und verstärkt die Gesamtkraft des Elektromagneten um ein Vielfaches gegenüber einem Luftkern.</p>
+      </div>
+      <div class="fact-card reveal">
+        <span class="fact-num">§ 6</span>
+        <div class="fact-title">Polumkehr</div>
+        <p class="fact-text">Kehrt man die Richtung des Stromes um, so tauschen Nord- und Südpol die Seiten. Dieses Prinzip nutzt man in Wechselstrommotoren aller Art.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zeitleiste">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-roman">§ II · Historische Chronik</span>
+      <h2 class="section-title">Geschichte der Erfindung</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="timeline-inner">
+      <div class="timeline-line"></div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1820</div><div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">Hans Christian Ørsted</div>
+          <div class="tl-desc">Der dänische Naturforscher entdeckt beim Vorlesungsversuch, daß ein stromführender Draht eine Kompassnadel ablenkt — die erste Beobachtung des Elektromagnetismus.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1820</div><div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">André-Marie Ampère</div>
+          <div class="tl-desc">Der französische Mathematiker formuliert die Gesetze des Elektromagnetismus mathematisch und erkennt, daß Spulen mit Strom wie Stabmagnete wirken.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1823</div><div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">William Sturgeon</div>
+          <div class="tl-desc">Der englische Erfinder baut den ersten praktischen Elektromagneten aus einem Hufeisen aus Eisen. Mit 18 Windungen trägt er das 20-fache seines eigenen Gewichts.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1830</div><div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">Joseph Henry</div>
+          <div class="tl-desc">Der amerikanische Physiker wickelt isolierten Draht in vielen Lagen — sein Elektromagnet trägt über 300 Kilogramm und übertrifft alle früheren Modelle bei weitem.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1837</div><div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">Samuel Morse — Der Telegraph</div>
+          <div class="tl-desc">Morse nutzt Elektromagnete für seinen Telegraphen — die erste elektrische Fernkommunikation über tausende Meilen, eine Revolution der Nachrichtentechnik.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">Heute</div><div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">Allgegenwärtig in der modernen Welt</div>
+          <div class="tl-desc">Von Smartphones und MRT-Geräten bis zur Magnetschwebebahn — der Elektromagnet ist das Fundament unserer technischen Zivilisation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="animation">
+  <div class="animation-inner">
+    <div class="section-header reveal">
+      <span class="section-roman">§ III · Physikalische Wirkung</span>
+      <h2 class="section-title">Strom · Spule · Magnetfeld</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="demo-frame reveal">
+      <svg width="100%" viewBox="0 0 720 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Battery -->
+        <rect x="20" y="105" width="60" height="80" rx="3" fill="#e8d9bc" stroke="#1a0f00" stroke-width="1.5"/>
+        <line x1="35" y1="125" x2="65" y2="125" stroke="#8b3a1a" stroke-width="2.5"/>
+        <line x1="50" y1="113" x2="50" y2="137" stroke="#8b3a1a" stroke-width="2.5"/>
+        <line x1="38" y1="155" x2="62" y2="155" stroke="#1a3a5c" stroke-width="1.5"/>
+        <text font-family="'IM Fell English SC',serif" font-size="11" fill="#5c3d1a" x="50" y="200" text-anchor="middle">Batterie</text>
+        <!-- Wires -->
+        <path class="c-flow" d="M80 125 L160 125" stroke="#5c3d1a" stroke-width="2" opacity="0.7"/>
+        <path class="c-flow" d="M80 155 L160 155" stroke="#5c3d1a" stroke-width="2" opacity="0.7" style="animation-delay:-0.5s"/>
+        <!-- Coil -->
+        <rect x="160" y="92" width="260" height="106" rx="4" fill="#e8d9bc" stroke="#1a0f00" stroke-width="1.5"/>
+        <g stroke="#8b6914" stroke-width="1" opacity="0.45">
+          <line x1="160" y1="108" x2="420" y2="108"/>
+          <line x1="160" y1="120" x2="420" y2="120"/>
+          <line x1="160" y1="132" x2="420" y2="132"/>
+          <line x1="160" y1="144" x2="420" y2="144"/>
+          <line x1="160" y1="156" x2="420" y2="156"/>
+          <line x1="160" y1="168" x2="420" y2="168"/>
+          <line x1="160" y1="180" x2="420" y2="180"/>
+        </g>
+        <!-- Iron core -->
+        <rect x="195" y="97" width="190" height="96" rx="3" fill="#d9c89e" stroke="#5c3d1a" stroke-width="1"/>
+        <text font-family="'IM Fell English SC',serif" font-size="13" fill="#1a0f00" x="290" y="148" text-anchor="middle">Eisenkern · Kupferspule</text>
+        <text font-family="'IM Fell English SC',serif" font-size="14" fill="#8b3a1a" x="177" y="148" text-anchor="middle">N</text>
+        <text font-family="'IM Fell English SC',serif" font-size="14" fill="#1a3a5c" x="405" y="148" text-anchor="middle">S</text>
+        <!-- Right wires -->
+        <path class="c-flow" d="M420 125 L500 125" stroke="#5c3d1a" stroke-width="2" opacity="0.7" style="animation-delay:-0.3s"/>
+        <path class="c-flow" d="M420 155 L500 155" stroke="#5c3d1a" stroke-width="2" opacity="0.7" style="animation-delay:-0.8s"/>
+        <!-- Field arcs -->
+        <path class="f-pulse"  d="M500 95  Q595 145 500 195" stroke="#8b6914" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+        <path class="f-pulse2" d="M500 75  Q625 145 500 215" stroke="#8b6914" stroke-width="0.8" stroke-dasharray="4 5" fill="none" opacity="0.5"/>
+        <path class="f-pulse"  d="M500 55  Q655 145 500 235" stroke="#8b6914" stroke-width="0.5" stroke-dasharray="3 6" fill="none" opacity="0.3"/>
+        <!-- Iron piece -->
+        <g class="iron-attract">
+          <rect x="635" y="110" width="40" height="70" rx="3" fill="#d9c89e" stroke="#1a0f00" stroke-width="1.5"/>
+          <text font-family="'IM Fell English SC',serif" font-size="12" fill="#1a0f00" x="655" y="148" text-anchor="middle">Fe</text>
+        </g>
+        <!-- Labels -->
+        <text font-family="'IM Fell English',serif" font-style="italic" font-size="11" fill="#5c3d1a" x="290" y="226" text-anchor="middle">Elektromagnet</text>
+        <text font-family="'IM Fell English',serif" font-style="italic" font-size="11" fill="#5c3d1a" x="565" y="250" text-anchor="middle">Magnetfeld</text>
+        <text font-family="'IM Fell English',serif" font-style="italic" font-size="11" fill="#5c3d1a" x="655" y="196" text-anchor="middle">Eisenstück</text>
+      </svg>
+      <p class="demo-caption">Elektrischer Strom fließt durch die Kupferspule · Ein Magnetfeld entsteht · Das Eisenstück wird angezogen</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="quiz-inner">
+    <div class="section-header reveal">
+      <span class="section-roman">§ IV · Wissens-Prüfung</span>
+      <h2 class="section-title">Prüfe dein Wissen</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-qnum" id="quizQNum"></div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-score-mini" id="quizScoreMini">Punkte: 0 / 0</span>
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Weiter →</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <h3 id="resultTitle"></h3>
+      <p id="resultMsg"></p>
+      <button class="btn-restart" onclick="startQuiz()">Nochmals versuchen ↺</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title">Der Elektromagnet</div>
+  <p>School project about the history of a great invention · Physics</p>
+</footer>
+
+<script>
+const questions = [
+  { q: "Woraus besteht ein Elektromagnet hauptsächlich?", options: ["Kupferspule und Eisenkern","Holzstab und Plastikspule","Glasfaser und Kupfer","Gummi und Stahl"], correct: 0, feedback: "Richtig! Kupferspule und Eisenkern sind die wesentlichen Bestandteile." },
+  { q: "Was geschieht, wenn man den elektrischen Strom unterbricht?", options: ["Der Magnet wird stärker","Das Magnetfeld bleibt bestehen","Das Magnetfeld verschwindet sofort","Die Spule schmilzt"], correct: 2, feedback: "Richtig! Ohne Strom kein Magnetfeld — dies ist der große Vorzug des Elektromagneten." },
+  { q: "Wer entdeckte 1820 den Zusammenhang von Strom und Magnetismus?", options: ["Isaac Newton","Hans Christian Ørsted","Albert Einstein","Nikola Tesla"], correct: 1, feedback: "Richtig! Ørsted entdeckte dies zufällig bei einem Vorlesungsversuch mit einer Kompassnadel." },
+  { q: "Wie macht man einen Elektromagneten kräftiger?", options: ["Weniger Windungen und weniger Strom","Mehr Windungen oder mehr Strom","Den Eisenkern entfernen","Kürzeren Draht verwenden"], correct: 1, feedback: "Richtig! Mehr Windungen oder mehr Strom erzeugen ein stärkeres Magnetfeld." },
+  { q: "Wer baute 1823 den ersten praktischen Elektromagneten?", options: ["Joseph Henry","André-Marie Ampère","William Sturgeon","Samuel Morse"], correct: 2, feedback: "Richtig! William Sturgeon baute den ersten praktischen Elektromagneten aus einem Hufeisen." },
+  { q: "Samuel Morse nutzte den Elektromagneten für eine weltberühmte Erfindung — welche?", options: ["Die Glühbirne","Die Dampfmaschine","Den Telegraphen","Das Telefon"], correct: 2, feedback: "Richtig! Morse nutzte Elektromagnete für seinen Telegraphen — die erste elektrische Fernkommunikation der Welt." },
+  { q: "Wieviel Kilogramm konnte Joseph Henrys Elektromagnet von 1830 tragen?", options: ["Über 50 kg","Über 100 kg","Über 300 kg","Über 1000 kg"], correct: 2, feedback: "Beeindruckend! Henrys Elektromagnet trug über 300 kg — dank vieler Lagen isolierten Drahtes." }
+];
+
+let current = 0, score = 0, answered = false;
+
+function startQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quizCard').style.display = '';
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById('quizQNum').textContent = `Frage ${current+1} von ${questions.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizScoreMini').textContent = `Punkte: ${score} / ${current}`;
+  document.getElementById('btnNext').classList.remove('visible');
+  document.getElementById('quizProgress').innerHTML = questions.map((_,i) => {
+    let c = 'progress-dot'; if(i<current) c+=' done'; if(i===current) c+=' active';
+    return `<div class="${c}"></div>`;
+  }).join('');
+  document.getElementById('quizOptions').innerHTML = q.options.map((o,i) =>
+    `<button class="quiz-option" onclick="selectAnswer(${i})">${o}</button>`).join('');
+}
+
+function selectAnswer(idx) {
+  if(answered) return; answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach(b => b.disabled = true);
+  btns[q.correct].classList.add('correct');
+  if(idx !== q.correct) btns[idx].classList.add('wrong'); else score++;
+  document.getElementById('quizFeedback').textContent = q.feedback;
+  document.getElementById('quizScoreMini').textContent = `Punkte: ${score} / ${current+1}`;
+  document.getElementById('btnNext').classList.add('visible');
+}
+
+function nextQuestion() {
+  current++;
+  if(current >= questions.length) {
+    document.getElementById('quizCard').style.display = 'none';
+    const res = document.getElementById('quizResult'); res.classList.add('show');
+    const pct = score/questions.length;
+    document.getElementById('resultTitle').textContent = pct===1 ? `${score}/${questions.length} — Ausgezeichnet!` : pct>=0.6 ? `${score}/${questions.length} — Wohl bestanden!` : `${score}/${questions.length} — Mehr Studium nötig`;
+    document.getElementById('resultMsg').textContent = pct===1 ? 'Ihr Wissen über den Elektromagneten ist vortrefflich!' : pct>=0.6 ? 'Sie haben die Mehrheit der Fragen richtig beantwortet.' : 'Lesen Sie die Fakten nochmals sorgfältig und versuchen Sie es erneut.';
+    document.getElementById('quizProgress').innerHTML = questions.map(()=>'<div class="progress-dot done"></div>').join('');
+  } else renderQuestion();
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*80); obs.unobserve(e.target); }});
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+startQuiz();
+</script>
+
+<script>
+// ── SCROLL PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scroll-bar').style.width = pct + '%';
+});
+
+// ── SECTION RULES GROW ON REVEAL ──
+document.querySelectorAll('.section-rule').forEach(r => {
+  r.style.width = '0'; r.style.opacity = '0';
+});
+const ruleObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.transition = 'width 0.9s ease, opacity 0.9s ease';
+      e.target.style.width = '120px';
+      e.target.style.opacity = '1';
+      ruleObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.section-rule').forEach(r => ruleObs.observe(r));
+
+// ── PARTICLE SYSTEM (floating gold dust) ──
+(function() {
+  const canvas = document.getElementById('particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles;
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+
+  function init() {
+    particles = Array.from({length: 38}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.2 + 0.5,
+      dx: (Math.random() - 0.5) * 0.35,
+      dy: -Math.random() * 0.5 - 0.15,
+      alpha: Math.random() * 0.5 + 0.1,
+      dAlpha: (Math.random() - 0.5) * 0.006,
+    }));
+  }
+  init();
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(139, 105, 20, ${p.alpha})`;
+      ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      p.alpha += p.dAlpha;
+      if (p.alpha <= 0.05) p.dAlpha = Math.abs(p.dAlpha);
+      if (p.alpha >= 0.6)  p.dAlpha = -Math.abs(p.dAlpha);
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.x < -10 || p.x > W + 10) p.x = Math.random() * W;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
